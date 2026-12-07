@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebPro — создание сайтов под ключ</title>
+<meta name="description" content="Веб-студия WebPro: разработка лендингов, корпоративных сайтов, интернет-магазинов. Сайты под ключ от 5 дней. Гарантия результата.">
+<style>
+:root{
+  --accent:#4f6df5; --accent2:#8a4ff5; --dark:#111827; --gray:#6b7280; --light:#f7f8fc;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;color:var(--dark);line-height:1.6;background:#fff}
+h1,h2,h3{line-height:1.25}
+.container{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:70px 0}
+.section-title{font-size:34px;text-align:center;margin-bottom:14px}
+.section-sub{text-align:center;color:var(--gray);max-width:640px;margin:0 auto 45px}
+.btn{display:inline-block;padding:14px 34px;border-radius:30px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;text-decoration:none;font-weight:600;transition:.25s;border:none;cursor:pointer;font-size:16px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,109,245,.35)}
+.btn-outline{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.btn-outline:hover{box-shadow:0 8px 24px rgba(79,109,245,.15)}
+
+/* HEADER */
+header{position:sticky;top:0;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06);z-index:100}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-size:22px;font-weight:800}
+.logo span{color:var(--accent)}
+nav a{margin-left:22px;color:var(--dark);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--accent)}
+.nav-phone{font-weight:700;color:var(--accent)!important}
+.burger{display:none;font-size:26px;cursor:pointer;background:none;border:none}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1a2340 0%,#4f6df5 60%,#8a4ff5 100%);color:#fff;padding:90px 0}
+.hero .container{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.hero-text{flex:1;min-width:300px}
+.hero h1{font-size:44px;margin-bottom:18px}
+.hero p{font-size:18px;opacity:.9;margin-bottom:30px;max-width:520px}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:34px}
+.hero-stat b{display:block;font-size:28px}
+.hero-stat span{font-size:13px;opacity:.8}
+.hero-art{flex:0 0 320px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:24px;backdrop-filter:blur(4px)}
+.mock{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mock-bar{background:#e5e7eb;height:26px;display:flex;align-items:center;gap:6px;padding:0 10px}
+.dot{width:9px;height:9px;border-radius:50%}
+.mock-body{padding:16px}
+.mock-line{height:9px;border-radius:5px;background:#e5e7eb;margin:8px 0}
+.mock-line.acc{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+/* SERVICES */
+.services{background:var(--light)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:#fff;border-radius:14px;padding:28px;box-shadow:0 4px 18px rgba(0,0,0,.05);transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
+.card .ico{font-size:34px;margin-bottom:12px}
+.card h3{margin-bottom:10px;font-size:19px}
+.card p{color:var(--gray);font-size:14.5px}
+.card .price{display:block;margin-top:14px;font-weight:700;color:var(--accent)}
+
+/* TYPES */
+.type-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:36px}
+.tab{padding:10px 22px;border-radius:24px;border:1.5px solid #d1d5db;background:#fff;cursor:pointer;font-size:14.5px;transition:.2s}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.type-detail{display:none;background:var(--light);border-radius:16px;padding:34px}
+.type-detail.visible{display:block}
+.type-detail ul{margin:14px 0 0 20px}
+.type-detail li{margin-bottom:8px;color:#374151}
+
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;counter-reset:step}
+.step{background:#fff;border-radius:14px;padding:26px;position:relative;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:-16px;left:22px;width:34px;height:34px;border-radius:50%;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step h3{margin:10px 0 8px;font-size:17px}
+.step p{color:var(--gray);font-size:14px}
+
+/* PRICING */
+.pricing{background:var(--light)}
+.price-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;align-items:stretch}
+.pcard{background:#fff;border-radius:16px;padding:30px;box-shadow:0 4px 18px rgba(0,0,0,.05);display:flex;flex-direction:column}
+.pcard.popular{border:2px solid var(--accent);position:relative}
+.pcard.popular::after{content:"Хит";position:absolute;top:-13px;right:24px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 14px;border-radius:12px}
+.pcard h3{font-size:20px}
+.pcard .sum{font-size:32px;font-weight:800;color:var(--accent);margin:10px 0}
+.pcard ul{list-style:none;margin:14px 0 22px;flex:1}
+.pcard li{padding:7px 0;border-bottom:1px dashed #e5e7eb;font-size:14.5px}
+.pcard li::before{content:"✓ ";color:var(--accent);font-weight:700}
+
+/* PORTFOLIO */
+.portfolio{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.pf-item{border-radius:14px;overflow:hidden;position:relative;height:220px;background:linear-gradient(135deg,#4f6df5,#8a4ff5);display:flex;align-items:flex-end;color:#fff;padding:20px}
+.pf-item:nth-child(2){background:linear-gradient(135deg,#0ea5e9,#4f6df5)}
+.pf-item:nth-child(3){background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.pf-item:nth-child(4){background:linear-gradient(135deg,#10b981,#0ea5e9)}
+.pf-item:nth-child(5){background:linear-gradient(135deg,#8a4ff5,#ec4899)}
+.pf-item:nth-child(6){background:linear-gradient(135deg,#111827,#4f6df5)}
+.pf-item .tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:12px;font-size:12px}
+.pf-item h3{font-size:18px}
+
+/* ADVANTAGES */
+.adv{background:var(--dark);color:#fff}
+.adv .section-title,.adv .section-sub{color:#fff}
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.adv-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:26px}
+.adv-item .ico{font-size:30px}
+.adv-item h3{margin:10px 0 8px;font-size:17px}
+.adv-item p{color:#9ca3af;font-size:14px}
+
+/* FAQ */
+.faq-item{border:1px solid #e5e7eb;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;padding:18px 22px;background:#fff;border:none;cursor:pointer;font-size:16px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.faq-a{max-height:0;overflow:hidden;transition:.35s;padding:0 22px;color:var(--gray);font-size:15px}
+.faq-item.open .faq-a{max-height:300px;padding:0 22px 18px}
+.faq-item.open .arrow{transform:rotate(45deg)}
+.arrow{font-size:22px;transition:.3s;color:var(--accent)}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;text-align:center}
+.cta h2{font-size:32px;margin-bottom:14px}
+.cta p{opacity:.9;margin-bottom:28px}
+.cta-phone{font-size:30px;font-weight:800;color:#fff;text-decoration:none;display:block;margin-bottom:20px}
+
+/* CONTACTS */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.contact-info h3{margin-bottom:16px}
+.contact-info p{color:var(--gray);margin-bottom:10px}
+.contact-form input,.contact-form textarea{width:100%;padding:13px 16px;border:1.5px solid #d1d5db;border-radius:10px;margin-bottom:14px;font-size:15px;font-family:inherit}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent)}
+
+footer{background:#0b1220;color:#9ca3af;padding:40px 0;font-size:14px}
+footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+
+@media(max-width:820px){
+  nav{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;flex-direction:column;padding:18px;box-shadow:0 10px 20px rgba(0,0,0,.1)}
+  nav.open{display:flex}
+  nav a{margin:10px 0}
+  .burger{display:block}
+  .hero h1{font-size:32px}
+  .hero-art{display:none}
+  .section-title{font-size:26px}
+  .contact-wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Web<span>Pro</span></div>
+    <nav id="menu">
+      <a href="#services">Услуги</a>
+      <a href="#types">Типы сайтов</a>
+      <a href="#process">Как мы работаем</a>
+      <a href="#pricing">Цены</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#faq">Вопросы</a>
+      <a class="nav-phone" href="tel:+79198267431">+7 919 826-74-31</a>
+    </nav>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <h1>Создаём сайты, которые <br>продают с первого дня</h1>
+      <p>Лендинги, корпоративные порталы, интернет-магазины и веб-сервисы под ключ. От идеи до запуска — от 5 дней. Фиксированные цены, договор, гарантия 1 год.</p>
+      <a href="#pricing" class="btn">Рассчитать стоимость</a>
+      <a href="#contacts" class="btn btn-outline" style="margin-left:12px">Обсудить проект</a>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>180+</b><span>проектов запущено</span></div>
+        <div class="hero-stat"><b>5–20</b><span>дней на разработку</span></div>
+        <div class="hero-stat"><b>1 год</b><span>гарантии на сайт</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="mock">
+        <div class="mock-bar"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
+        <div class="mock-body">
+          <div class="mock-line acc" style="width:60%;height:14px"></div>
+          <div class="mock-line" style="width:90%"></div>
+          <div class="mock-line" style="width:75%"></div>
+          <div class="mock-line acc" style="width:35%;height:22px;margin-top:14px"></div>
+          <div class="mock-line" style="width:85%"></div>
+          <div class="mock-line" style="width:65%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">Наши услуги</h2>
+    <p class="section-sub">Берём проект на всех этапах: от прототипа и дизайна до программирования, наполнения и продвижения.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🚀</div><h3>Лендинги и промо-страницы</h3><p>Одностраничники под рекламу, акции и запуск продукта. Быстрый старт и высокая конверсия.</p><span class="price">от 15 000 ₽</span></div>
+      <div class="card"><div class="ico">🏢</div><h3>Корпоративные сайты</h3><p>Многостраничные сайты компаний с каталогом, блогом и формами заявок.</p><span class="price">от 40 000 ₽</span></div>
+      <div class="card"><div class="ico">🛒</div><h3>Интернет-магазины</h3><p>Каталог, корзина, онлайн-оплата, интеграция с 1С и CRM, личный кабинет покупателя.</p><span class="price">от 70 000 ₽</span></div>
+      <div class="card"><div class="ico">💼</div><h3>Сайты-визитки</h3><p>Компактный сайт для небольшого бизнеса: услуги, цены, контакты и карта проезда.</p><span class="price">от 10 000 ₽</span></div>
+      <div class="card"><div class="ico">⚙️</div><h3>Веб-сервисы и порталы</h3><p>Личные кабинеты, доски объявлений, агрегаторы, CRM-системы под ваши процессы.</p><span class="price">по договорённости</span></div>
+      <div class="card"><div class="ico">🎨</div><h3>Редизайн и доработка</h3><p>Обновим устаревший сайт: новый дизайн, ускорение загрузки, адаптив под телефоны.</p><span class="price">от 12 000 ₽</span></div>
+      <div class="card"><div class="ico">📈</div><h3>SEO-продвижение</h3><p>Выводим сайт в топ поисковиков: техническая оптимизация, контент, семантика.</p><span class="price">от 20 000 ₽/мес</span></div>
+      <div class="card"><div class="ico">🛠️</div><h3>Поддержка и хостинг</h3><p>Регулярные обновления, резервные копии, мониторинг работы и правки по запросу.</p><span class="price">от 3 000 ₽/мес</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section id="types" style="background:var(--light)">
+  <div class="container">
+    <h2 class="section-title">Множество вариантов под задачу</h2>
+    <p class="section-sub">Выберите тип сайта — покажем, что входит в каждый вариант, сроки и для кого он подходит.</p>
+    <div class="type-tabs">
+      <button class="tab active" onclick="showType('t1',this)">Лендинг</button>
+      <button class="tab" onclick="showType('t2',this)">Сайт-визитка</button>
+      <button class="tab" onclick="showType('t3',this)">Корпоративный</button>
+      <button class="tab" onclick="showType('t4',this)">Магазин</button>
+      <button class="tab" onclick="showType('t5',this)">Сервис</button>
+      <button class="tab" onclick="showType('t6',this)">Портфолио</button>
+      <button class="tab" onclick="showType('t7',this)">Новостной</button>
+    </div>
+    <div class="type-detail visible" id="t1">
+      <h3>🚀 Лендинг — продажа одной цели</h3>
+      <p>Одна страница, выстроенная под действие: заявка, звонок или заказ. Идеален для рекламы в Директе и соцсетях.</p>
+      <ul>
+        <li>Срок: 5–7 дней</li>
+        <li>Продающая структура и копирайтинг</li>
+        <li>Квиз, формы захвата, кнопки мессенджеров</li>
+        <li>Подключение аналитики Яндекс.Метрики и Google Analytics</li>
+        <li>Для кого: услуги, товары, акции, мероприятия</li>
+      </ul>
+    </div>
+    <div class="type-detail" id="t2">
+      <h3>💼 Сайт-визитка — цифровая визитка компании</h3>
+      <p>Небольшой сайт на 3–5 страниц, который отвечает на вопросы клиента «к вы, что делаете, сколько стоит, как связаться».</p>
+      <ul>
+        <li>Срок: 5–10 дней</li>
+        <li>Страницы: главная, услуги, о нас, контакты</li>
+        <li>Карта проезда и контакты в один клик</li>
+        <li>Адаптив под смартфоны</li>
+        <li>Для кого: малый бизнес, мастера, частные специалисты</li>
+      </ul>
+    </div>
+    <div class="type-detail" id="t3">
+      <h3>🏢 Корпоративный сайт — лицо компании</h3>
+      <p>Полноценный многостраничный ресурс с разделами, каталогом, блогом и админ-панелью для самостоятельного редактирования.</p>
+      <ul>
+        <li>Срок: 14–25 дней</li>
+        <li>Уникальный дизайн и фирменный стиль</li>
+        <li>Каталог услуг с карточками и фильтрами</li>
+        <li>Блог, вакансии, документы, отзывы</li>
+        <li>Удобная админка: правите контент без программиста</li>
+      </ul>
+    </div>
+    <div class="type-detail" id="t4">
+      <h3>🛒 Интернет-магазин — продажи 24/7</h3>
+      <p>Полноценная торговая площадка с каталогом, оплатой и доставкой онлайн.</p>
+      <ul>
+        <li>Срок: 20–40 дней</li>
+        <li>Каталог с фильтрами, поиском и сортировкой</li>
+        <li>Корзина и онлайн-оплата (ЮKassa, СБП, карты)</li>
+        <li>Интеграция с 1С, Мой Склад, маркетплейсами</li>
+        <li>Личный кабинет, статусы заказов, рассылки</li>
+      </ul>
+    </div>
+    <div class="type-detail" id="t5">
+      <h3>⚙️ Веб-сервис — решение под процессы</h3>
+      <p>Интерактивные платформы: личные кабинеты, агрегаторы, автоматизация бизнеса.</p>
+      <ul>
+        <li>Срок: индивидуально</li>
+        <li>Регистрация, роли пользователей, API</li>
+        <li>Интеграции с любыми внешними системами</li>
+        <li>Масштабируемая архитектура</li>
+        <li>Для кого: стартапы, сервисные бизнесы, внутренние системы</li>
+      </ul>
+    </div>
+    <div class="type-detail" id="t6">
+      <h3>🖼️ Сайт-портфолио — витрина работ</h3>
+      <p>Для фотографов, дизайнеров, подрядчиков и творческих профессий.</p>
+      <ul>
+        <li>Срок: 5–8 дней</li>
+        <li>Галереи с лайтбоксом и фильтрами</li>
+        <li>Страница «Обо мне» и форма заказа</li>
+        <li>Акценты на визуале</li>
+      </ul>
+    </div>
+    <div class="type-detail" id="t7">
+      <h3>📰 Новостной сайт и медиа</h3>
+      <p>Контентные проекты: блоги, городские порталы, корпоративные журналы.</p>
+      <ul>
+        <li>Срок: 12–20 дней</li>
+        <li>Рубрики, теги, поиск по материалам</li>
+        <li>Комментарии и подписка на рассылку</li>
+        <li>Быстрая индексация в поиске</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <h2 class="section-title">Как мы работаем</h2>
+    <p class="section-sub">Понятный процесс без «чёрного ящика» — вы видите каждый этап и согласовываете результат.</p>
+    <div class="steps">
+      <div class="step"><h3>Брифинг</h3><p>Созвон или встреча: выясняем цели, аудиторию и желаемый результат.</p></div>
+      <div class="step"><h3>Прототип</h3><p>Строим структуру страниц и согласуем её с вами до дизайна.</p></div>
+      <div class="step"><h3>Дизайн</h3><p>Рисуем макет в вашем фирменном стиле. Правки — до полного «да».</p></div>
+      <div class="step"><h3>Вёрстка и код</h3><p>Программируем, адаптируем под телефоны, тестируем на всех устройствах.</p></div>
+      <div class="step"><h3>Наполнение</h3><p>Переносим тексты, фото, товары; подключаем домен и хостинг.</p></div>
+      <div class="step"><h3>Запуск и поддержка</h3><p>Отдаём доступы, обучаем работе с админкой, остаёмся на связи.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <h2 class="section-title">Прозрачные цены</h2>
+    <p class="section-sub">Фиксируем стоимость в договоре. Без скрытых доплат — итоговая цена не меняется в процессе.</p>
+    <div class="price-cards">
+      <div class="pcard">
+        <h3>Старт</h3>
+        <div class="sum">от 10 000 ₽</div>
+        <ul>
+          <li>Сайт-визитка до 5 страниц</li>
+          <li>Готовый шаблонный дизайн</li>
+          <li>Адаптив под телефоны</li>
+          <li>Форма заявки и карта</li>
+          <li>Запуск за 5–7 дней</li>
+        </ul>
+        <a href="#contacts" class="btn">Заказать</a>
+      </div>
+      <div class="pcard popular">
+        <h3>Бизнес</h3>
+        <div class="sum">от 45 000 ₽</div>
+        <ul>
+          <li>Корпоративный сайт или лендинг PRO</li>
+          <li>Уникальный дизайн</li>
+          <li>Каталог услуг, блог, отзывы</li>
+          <li>Админ-панель для правок</li>
+          <li>SEO-настройка на старте</li>
+          <li>Гарантия 1 год</li>
+        </ul>
+        <a href="#contacts" class="btn">Заказать</a>
+      </div>
+      <div class="pcard">
+        <h3>Максимум</h3>
+        <div class="sum">от 70 000 ₽</div>
+        <ul>
+          <li>Интернет-магазин или веб-сервис</li>
+          <li>Корзина и онлайн-оплата</li>
+          <li>Интеграция с 1С и CRM</li>
+          <li>Личный кабинет клиента</li>
+          <li>Обучение вашей команды</li>
+          <li>Поддержка 3 месяца в подарок</li>
+        </ul>
+        <a href="#contacts" class="btn">Заказать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <h2 class="section-title">Наши работы</h2>
+    <p class="section-sub">Примеры реализованных проектов разных типов и отраслей.</p>
+    <div class="portfolio">
+      <div class="pf-item"><span class="tag">Магазин</span><h3>Мебельная фабрика «Домус»</h3></div>
+      <div class="pf-item"><span class="tag">Лендинг</span><h3>Клиника стоматологии «Дента+</h3></div>
+      <div class="pf-item"><span class="tag">Корпоративный</span><h3>Строительная компания «Монолит»</h3></div>
+      <div class="pf-item"><span class="tag">Сервис</span><h3>Сервис бронирования «ТаймСлот»</h3></div>
+      <div class="pf-item"><span class="tag">Портфолио</span><h3>Фотостудия Анны Ветровой</h3></div>
+      <div class="pf-item"><span class="tag">Магазин</span><h3>Зоомагазин «Хвостатый»</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="adv">
+  <div class="container">
+    <h2 class="section-title">Почему выбирают нас</h2>
+    <p class="section-sub">Работаем быстро, честно и на результат.</p>
+    <div class="adv-grid">
+      <div class="adv-item"><div class="ico">⚡</div><h3>Сроки без сдвигов</h3><p>Указываем дедлайн в договоре и выдерживаем его — штрафы за просрочку прописаны заранее.</p></div>
+      <div class="adv-item"><div class="ico">📱</div><h3>Адаптив по умолчанию</h3><p>Каждый сайт отлично выглядит на телефоне, планшете и большом экране.</p></div>
+      <div class="adv-item"><div class="ico">📄</div><h3>Договор и гарантия</h3><p>Официальный договор, поэтапная оплата, год гарантии на исправление ошибок.</p></div>
+      <div class="adv-item"><div class="ico">🎓</div><h3>Обучение в подарок</h3><p>После запуска показываем, как редактировать контент самостоятельно.</p></div>
+      <div class="adv-item"><div class="ico">📞</div><h3>Прямой контакт</h3><p>Вы общаетесь с менеджером проекта напрямую, без колл-центров и ожидания.</p></div>
+      <div class="adv-item"><div class="ico">🔒</div><h3>Все права — ваши</h3><p>Отдаём доступы к домену, хостингу и коду. Сайт полностью принадлежит вам.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container" style="max-width:760px">
+    <h2 class="section-title">Частые вопросы</h2>
+    <div class="faq-item"><button class="faq-q">Сколько стоит создать сайт? <span class="arrow">+</span></button><div class="faq-a">Зависит от типа и функционала: визитка — от 10 000 ₽, лендинг — от 15 000 ₽, корпоративный сайт — от 40 000 ₽, интернет-магазин — от 70 000 ₽. Точную стоимость назовём после бесплатного брифинга.</div></div>
+    <div class="faq-item"><button class="faq-q">Сколько времени занимает разработка? <span class="arrow">+</span></button><div class="faq-a">Простой сайт — 5–7 дней, корпоративный — 2–3 недели, магазин или сервис — от 3 недель. Сроки фиксируем в договоре.</div></div>
+    <div class="faq-item"><button class="faq-q">Смогу ли я сам менять контент? <span class="arrow">+</span></button><div class="faq-a">Да. Мы подключаем удобную админ-панель и бесплатно обучаем работе с ней — правки текстов и фото не потребуют программиста.</div></div>
+    <div class="faq-item"><button class="faq-q">Работаете по договору? <span class="arrow">+</span></button><div class="faq-a">Да, работаем официально: договор, счёт, акты. Возможна оплата этапами: 30% аванс, остальное — по факту сдачи.</div></div>
+    <div class="faq-item"><button class="faq-q">Что нужно от меня для старта? <span class="arrow">+</span></button><div class="faq-a">Только информация о вашем бизнесе: чем занимаетесь, кто клиенты, что хотите получить. Тексты и фото поможем собрать, при необходимости напишем и сделаем сами.</div></div>
+    <div class="faq-item"><button class="faq-q">Поддерживаете сайт после запуска? <span class="arrow">+</span></button><div class="faq-a">Да, есть пакеты поддержки от 3 000 ₽ в месяц: обновления, резервные копии, мониторинг и небольшие правки.</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Готовы обсудить ваш сайт?</h2>
+    <p>Позвоните или оставьте заявку — бесплатно проконсультируем и рассчитаем стоимость за 15 минут.</p>
+    <a class="cta-phone" href="tel:+79198267431">+7 919 826-74-31</a>
+    <a href="#contacts" class="btn btn-outline" style="color:#fff;border-color:#fff">Оставить заявку</a>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="container contact-wrap">
+    <div class="contact-info">
+      <h2 class="section-title" style="text-align:left">Контакты</h2>
+      <p>📞 Телефон: <a href="tel:+79198267431"><b>+7 919 826-74-31</b></a> — звоните ежедневно с 9:00 до 21:00.</p>
+      <p>💬 Также на связи WhatsApp и Telegram по этому же номеру.</p>
+      <p>✉️ E-mail: info@webpro-site.ru</p>
+      <p>🕒 Отвечаем на заявки в течение 30 минут в рабочее время.</p>
+      <p style="margin-top:18px">Первая консультация и расчёт сметы — бесплатно и без обязательств.</p>
+    </div>
+    <form class="contact-form" onsubmit="event.preventDefault();alert('Спасибо! Заявка отправлена — мы свяжемся с вами в ближайшее время.');this.reset();">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="tel" placeholder="Телефон" required>
+      <input type="text" placeholder="Какой сайт нужен? (лендинг, магазин, портал...)">
+      <textarea rows="4" placeholder="Кратко опишите задачу"></textarea>
+      <button class="btn" style="width:100%">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>© 2026 WebPro — студия создания сайтов. Все права защищены.</div>
+    <div><a href="tel:+79198267431" style="color:#fff;text-decoration:none;font-weight:700">+7 919 826-74-31</a></div>
+  </div>
+</footer>
+
+<script>
+function showType(id,btn){
+  document.querySelectorAll('.type-detail').forEach(d=>d.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+}
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>q.parentElement.classList.toggle('open'));
+});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+</script>
+</body>
+</html>
